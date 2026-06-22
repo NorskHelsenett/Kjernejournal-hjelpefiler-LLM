@@ -1,0 +1,47 @@
+# Kjernejournal Portal – NHN Developer Documentation
+
+> Kjernejournal Portal is a Norwegian national health record portal (kjernejournal) provided by Norsk Helsenett (NHN) that gives healthcare professionals access to a patient's central health information across organisations and locations. The portal displays critical information, medications, journal documents, lab results, and vaccines based on professional need. It is governed by the Norwegian kjernejournal regulation and is offered as a total integration solution for EPJ (electronic patient journal) systems.
+
+This documentation is intended for software vendors and developers who want to integrate Kjernejournal Portal into their EPJ systems. Authentication is handled via HelseID using the national trust framework (tillitsrammeverk). All APIs use FHIR R4 and are protected by OAuth 2.0 / DPoP tokens obtained from HelseID.
+
+Key points for integrators:
+- You must become an approved vendor with NHN before accessing production.
+- Integration requires at least two meetings with NHN: an introduction meeting and a quality assurance meeting.
+- HelseID is mandatory for authentication; the portal session is managed via the Innlogging (login) service.
+- Test environments are available on the internet (behind IP filter); production is on Helsenett.
+- Contact: #ext-kjernejournal on NHN Slack, or kundesenter@nhn.no.
+
+## Getting Started
+
+- [Kjernejournal Portal – Overview](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal): Main landing page describing the portal and its purpose.
+- [Integration Guide (Integrasjonsguide)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/integrasjonsguide): Step-by-step guide for integrating Kjernejournal Portal into an EPJ system. Covers the seven steps from becoming an approved vendor to the quality assurance meeting before going to production.
+- [Portal Integration for Web-based EPJs](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/portalintegrasjon-for-webbaserte-epjer): Specific guidance for web-based EPJ systems embedding the portal.
+- [Network Setup (Nettverksoppsett)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/portalintegrasjon-for-webbaserte-epjer/nettverksoppsett-for-kjernejournal-portal): Required network configuration (IP ranges, firewall rules) for connecting to Kjernejournal Portal.
+
+## Authentication & Login (Innlogging)
+
+- [Login Overview (Innlogging)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/innlogging-portal/innlogging): Overview of the login service. The EPJ fetches tokens from HelseID, creates a session via the Innlogging API, and opens the portal with the session code. Includes environment URLs for production and ST2 test.
+- [Authentication Flow (Autentiseringsflyt)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/innlogging-portal/innlogging/docs/autentiseringsflytmd): Detailed description of the authentication flow between EPJ, HelseID, and Kjernejournal.
+- [Error Responses (Feilrespons)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/innlogging-portal/innlogging/docs/feilresponsmd): All possible error codes and messages from the login service.
+- [HelseID Client (HelseIDKlient)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/innlogging-portal/innlogging/docs/helseidklientmd): How to configure and use a HelseID client for portal access.
+- [Login API – OpenAPI/Swagger](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/innlogging-portal/innlogging/openapi/innlogging-api): OpenAPI specification for the Innlogging REST API. Also available at https://docs.innlogging.kj.nhn.no/swagger.
+- [Transition to DPoP (Overgang til DPoP)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/overgang-til-dpop): Guide for migrating from bearer tokens to DPoP (Demonstration of Proof-of-Possession) for stronger token security.
+
+## Portal Configuration & Testing
+
+- [Test Environments, Test Users, and Test Patients](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/testmiljoe-testbrukere-og-testpasienter): How to order test access, create test users and test patients in the ST2 test environment.
+- [Checklist Before Quality Assurance Meeting](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/sjekkliste-foer-moete-for-kvalitetssikring): Checklist vendors must complete before the quality assurance meeting with NHN prior to production access.
+- [Error Codes and Messages (Feilkoder- og meldinger)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/feilkoder-og-meldinger): Complete list of error codes and error messages from the portal.
+- [Important Information (Viktig info)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/viktig-info): Planned changes and important notices for integrators.
+- [Release Notes – Kjernejournal Portal](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/release-notes-kjernejournal-portal): Release notes for the Kjernejournal Portal UI (not the APIs).
+- [Mapping of Patient Lab Results from XML to FHIR](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/mapping-av-pasientens-proevesvar-fra-xml-til-fhir-til-kjernejournal-portal): Specification for mapping lab result messages from XML format to FHIR for display in the portal.
+
+## Other
+
+- [Health Indicator (Helseindikator) – being phased out](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/helseindikator-utfases): Documentation for the Helseindikator feature (showing patient Kjernejournal status icon in EPJ). Note: this feature is being phased out.
+- [Login Portal – Top Level](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/innlogging-portal): Top-level landing page for the login portal section.
+- [Login API Roadmap](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/innlogging-portal/innlogging/docs/roadmap): Planned future changes to the login API.
+- [Login API Release Notes](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/innlogging-portal/innlogging/docs/releasenote): Historical release notes for the login API.
+- [KjConsent – Limitation of Life-Prolonging Treatment](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kritisk-informasjon/kritisk-info-fhir-api/hit-critical-information/docs/fhir-resources/kjconsentavgrensningavlivsforlengendebehandlingmd): FHIR Consent profile for limitation of life-prolonging treatment.
+- [KjConsent – Treatment Clarification](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kritisk-informasjon/kritisk-info-fhir-api/hit-critical-information/docs/fhir-resources/kjconsentbehandlingsavklaringmd): FHIR Consent profile for treatment clarification.
+- [Code Sharing (Kodedeling)](https://utviklerportal.nhn.no/informasjonstjenester/kjernejournal/kjernejournal-portal/kodedeling): Documentation on sharing session codes between the EPJ and the portal.
